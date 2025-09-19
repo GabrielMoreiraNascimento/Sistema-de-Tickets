@@ -89,6 +89,25 @@ def AtualizarTicket():
         else:
             print("Ticket atualizado com sucesso!")
 
+            mycursor.execute("SELECT nome_cliente, email_cliente FROM tickets WHERE id = %s", (id,))
+            cliente = mycursor.fetchone()
+
+            if cliente:
+                destinatario = cliente["email_cliente"]
+                nome = cliente["nome_cliente"]
+
+                # Configuração do servidor de e-mail
+                server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
+                server.login("gabrimoreira7@gmail.com", "ltwc mzzb gdwr geyb")
+
+                assunto = "Seu ticket foi resolvido!"
+                mensagem = f"Subject: {assunto}\n\nOlá {nome},\n\nO seu ticket foi resolvido!"
+
+                server.sendmail("gabrimoreira7@gmail.com", destinatario, mensagem.encode("utf-8"))
+                server.quit()
+
+                print(f"E-mail enviado para {destinatario} com sucesso!")
+
     except mysql.connector.Error as err:
         print(f"Erro: {err}")
 
