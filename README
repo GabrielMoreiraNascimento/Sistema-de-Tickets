@@ -1,0 +1,19 @@
+# 🎟️ Sistema de Tickets
+
+Um sistema simples de **gestão de tickets de suporte** desenvolvido em **Python + MySQL**.  
+Permite cadastrar, listar e atualizar tickets de forma prática, com integração de envio de email.
+
+---
+
+## 🚀 Funcionalidades
+- ✅ Criar novos tickets com nome, email e descrição  
+- 📋 Listar todos os tickets cadastrados  
+- ✏️ Atualizar status de um ticket  
+- 📧 Enviar email de confirmação (via SMTP)  
+
+---
+
+## 🛠️ Tecnologias usadas
+- [Python 3.x](https://www.python.org/)    
+- [MySQL](https://www.mysql.com/) (armazenamento de dados)  
+- [smtplib](https://docs.python.org/3/library/smtplib.html) (envio de email)
